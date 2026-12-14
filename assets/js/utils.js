@@ -9,7 +9,7 @@
  * Convierte un objeto Date en un string legible: "24 May, 2025 - 14:30"
  */
 export const formatDate = (date) => {
-    return new Intl.DateTimeFormat('es-ES', {
+    return new Intl.DateTimeFormat('es-PA', {
         day: '2-digit',
         month: 'short',
         year: 'numeric',

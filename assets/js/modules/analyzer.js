@@ -107,14 +107,14 @@ export function buildTips(res) {
     missingKey.forEach(r => tips.push({
         type: 'warn',
         title: `Falta un requisito clave: ${r.name}`,
-        text: `Si trabajaste con alguna de estas, nombrala tal cual: ${r.suggestions.join(', ')}.`
+        text: `Si trabajaste con alguna de estas, nómbrala tal cual: ${r.suggestions.join(', ')}.`
     }));
 
     if (missingImportant.length) {
         tips.push({
             type: 'info',
             title: 'Requisitos importantes que no aparecen',
-            text: `${missingImportant.map(r => r.name).join(', ')}. Si tenés experiencia en alguno, sumalo a tu stack o a tus proyectos.`
+            text: `${missingImportant.map(r => r.name).join(', ')}. Si tienes experiencia en alguno, agrégalo a tu stack o a tus proyectos.`
         });
     }
 
@@ -122,8 +122,8 @@ export function buildTips(res) {
     if (missingFormat.length) {
         tips.push({
             type: 'info',
-            title: 'Mejorá la estructura',
-            text: `Revisá: ${missingFormat.map(c => c.name.toLowerCase()).join(', ')}. Los ATS se apoyan en títulos claros como "Experiencia", "Educación" y "Habilidades".`
+            title: 'Mejora la estructura',
+            text: `Revisa: ${missingFormat.map(c => c.name.toLowerCase()).join(', ')}. Los ATS se apoyan en títulos claros como "Experiencia", "Educación" y "Habilidades".`
         });
     }
 
@@ -131,7 +131,7 @@ export function buildTips(res) {
         tips.push({
             type: 'info',
             title: 'Mostrá cómo usás IA',
-            text: 'Cada vez más avisos la piden. Contá qué herramientas usás y para qué: revisar código, generar tests, documentar.'
+            text: 'Cada vez más ofertas de empleo la piden. Cuenta qué herramientas usas y para qué: revisar código, generar pruebas, documentar.'
         });
     }
 
@@ -139,7 +139,7 @@ export function buildTips(res) {
         tips.push({
             type: 'info',
             title: 'Contá cómo trabajás con otros',
-            text: 'Casi no aparecen habilidades blandas escritas. Sumá ejemplos concretos: "trabajo en equipo con diseño y QA", "comunicación con el cliente".'
+            text: 'Casi no aparecen habilidades blandas escritas. Agrega ejemplos concretos: "trabajo en equipo con diseño y QA", "comunicación con el cliente".'
         });
     }
 
@@ -147,7 +147,7 @@ export function buildTips(res) {
         tips.unshift({
             type: 'ok',
             title: 'Buen nivel de compatibilidad',
-            text: 'Cubrís lo principal del puesto. Para cada postulación, usá las mismas palabras que el aviso.'
+            text: 'Cubres lo principal del puesto. Para cada postulación, usa las mismas palabras que la oferta de empleo.'
         });
     }
 

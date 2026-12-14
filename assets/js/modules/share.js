@@ -5,8 +5,8 @@
 export const SITE_URL = 'https://atf.gbautomations.com/';
 
 export const buildShareText = (score, positionName) =>
-    `Pasé mi CV por CV Analyzer y tiene ${score}% de compatibilidad ATS para ${positionName}. ` +
-    `Es gratis y tu CV no sale del navegador. Probalo acá: ${SITE_URL}`;
+    `Pasé mi CV por GB ATF y tiene ${score}% de compatibilidad ATS para ${positionName}. ` +
+    `Es gratis y tu CV no sale de tu navegador. Pruébalo aquí: ${SITE_URL}`;
 
 export const linkedinShareUrl = (text) =>
     `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(text)}`;
@@ -66,7 +66,7 @@ export async function drawShareCard(score, positionName) {
     ctx.fillStyle = '#111827';
     ctx.font = '800 30px "Plus Jakarta Sans", system-ui, sans-serif';
     ctx.textBaseline = 'middle';
-    ctx.fillText('CV Analyzer', 164, 119);
+    ctx.fillText('GB ATF', 164, 119);
 
     // Anillo de puntaje
     const cx = 290, cy = 360, r = 130, color = scoreColor(score);
@@ -94,7 +94,7 @@ export async function drawShareCard(score, positionName) {
     ctx.fillText(positionName, x, 385);
     ctx.fillStyle = '#4B5563';
     ctx.font = '500 26px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillText('¿Tu CV pasa el filtro ATS? Probalo gratis:', x, 455);
+    ctx.fillText('¿Tu CV pasa el filtro ATS? Pruébalo gratis:', x, 455);
     ctx.fillStyle = '#111827';
     ctx.font = '700 26px "Plus Jakarta Sans", system-ui, sans-serif';
     ctx.fillText('atf.gbautomations.com', x, 495);

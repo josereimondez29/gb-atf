@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GB ATF · Analizador de CV con IA | GB Automations</title>
-    <meta name="description" content="Subí tu CV en PDF o Word y descubrí en segundos qué tan compatible es con los filtros ATS: puntuación, requisitos que cumplís, los que faltan y qué mejorar. 66 puestos: administrativos, gerenciales, comerciales, técnicos y más. Herramienta gratuita de GB Automations.">
+    <meta name="description" content="Sube tu CV en PDF o Word y descubre en segundos qué tan compatible es con los filtros ATS: puntuación, requisitos que cumples, los que faltan y qué mejorar. 66 puestos: administrativos, gerenciales, comerciales, técnicos y más. Herramienta gratuita de GB Automations.">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://atf.gbautomations.com/">
     <meta property="og:title" content="GB ATF · ¿Tu CV pasa el filtro ATS?">
-    <meta property="og:description" content="Puntuación, requisitos que cumplís y qué mejorar para 66 puestos. Tu CV no sale de tu navegador.">
+    <meta property="og:description" content="Puntuación, requisitos que cumples y qué mejorar para 66 puestos. Tu CV no sale de tu navegador.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://atf.gbautomations.com/">
     <meta property="og:image" content="assets/img/og.png">
@@ -40,17 +40,17 @@
         <section class="hero container">
             <p class="pill"><span class="pill-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Tu CV no sale de tu navegador</p>
             <h1>¿Tu CV pasa el <span class="accent">filtro ATS</span>?</h1>
-            <p class="lead">Elegí el puesto, subí tu CV en PDF o Word y en segundos ves tu <strong>puntuación</strong>, qué requisitos del puesto cumplís, cuáles te faltan y qué mejorar. 66 puestos: administración, gerencia, ventas, operaciones, tecnología y más.</p>
+            <p class="lead">Elige el puesto, sube tu CV en PDF o Word y en segundos ves tu <strong>puntuación</strong>, qué requisitos del puesto cumples, cuáles te faltan y qué mejorar. 66 puestos: administración, gerencia, ventas, operaciones, tecnología y más.</p>
             <p class="lead small muted">Herramienta gratuita de <a href="https://gbautomations.com" target="_blank" rel="noopener noreferrer">GB Automations</a> para quienes están buscando empleo.</p>
         </section>
 
         <section class="container">
             <div class="card analyzer" id="analyzer">
                 <div class="step">
-                    <label class="step-label" for="positionSelect"><span class="step-num">1</span>Puesto al que apuntás</label>
+                    <label class="step-label" for="positionSelect"><span class="step-num">1</span>Puesto al que aspiras</label>
                     <div class="select-wrap">
                         <select id="positionSelect" required>
-                            <option value="" selected disabled>Elegí tu puesto…</option>
+                            <option value="" selected disabled>Elige tu puesto…</option>
                             <optgroup label="Administración y finanzas">
                                 <option value="ADMIN_ASSISTANT">Asistente Administrativo</option>
                                 <option value="ACCOUNTING">Contador / Asistente Contable</option>
@@ -104,8 +104,8 @@
                                 <option value="CIVIL_ENGINEER">Ingeniero Civil / Residente de Obra</option>
                                 <option value="SITE_SUPERVISOR">Supervisor de Obra</option>
                             </optgroup>
-                            <optgroup label="Hostelería y turismo">
-                                <option value="HOTEL">Recepción de Hotel / Hostelería</option>
+                            <optgroup label="Hotelería y turismo">
+                                <option value="HOTEL">Recepción de Hotel / Hotelería</option>
                             </optgroup>
                             <optgroup label="Desarrollo de software">
                                 <option value="FULL_STACK">Desarrollador Full-Stack</option>
@@ -162,20 +162,20 @@
                         <span class="dz-icon" aria-hidden="true">
                             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
                         </span>
-                        <span class="dz-text" id="fileNameDisplay"><strong>Arrastrá tu CV acá</strong> o hacé clic para elegirlo</span>
+                        <span class="dz-text" id="fileNameDisplay"><strong>Arrastra tu CV aquí</strong> o haz clic para elegirlo</span>
                         <span class="dz-hint">PDF o DOCX · se lee en tu navegador, no se sube</span>
                     </label>
                 </div>
 
                 <button id="btnAnalizar" class="btn btn-primary btn-block" type="button">Analizar CV</button>
                 <p class="error-msg" id="errorMsg" role="alert" hidden></p>
-                <p class="sample-link">¿No tenés el CV a mano? <button type="button" class="link-btn" id="btnSample">Probá con un CV de ejemplo</button></p>
+                <p class="sample-link">¿No tienes tu CV a mano? <button type="button" class="link-btn" id="btnSample">Prueba con un CV de ejemplo</button></p>
             </div>
         </section>
 
         <section class="container" id="results" hidden>
             <div class="card results">
-                <p class="sample-banner" id="sampleBanner" hidden>Estás viendo el resultado de un <strong>CV de ejemplo</strong> (Valeria, administradora ficticia).<span class="no-print"> <button type="button" class="link-btn" id="btnUploadOwn">Subí el tuyo</button> para ver tu puntaje.</span></p>
+                <p class="sample-banner" id="sampleBanner" hidden>Estás viendo el resultado de un <strong>CV de ejemplo</strong> (Valeria, administradora ficticia).<span class="no-print"> <button type="button" class="link-btn" id="btnUploadOwn">Sube el tuyo</button> para ver tu puntaje.</span></p>
                 <div class="results-head">
                     <div class="ring" id="scoreRing" style="--value:0; --ring-color:#004080">
                         <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -206,7 +206,7 @@
                         <h3 class="section-title">Requisitos del puesto</h3>
                         <p class="muted small" id="reqSummary"></p>
                     </div>
-                    <p class="muted small req-explain">Cada requisito se cumple con cualquiera de sus opciones: si manejás Excel avanzado y SAP, no hace falta que también pongas Odoo.</p>
+                    <p class="muted small req-explain">Cada requisito se cumple con cualquiera de sus opciones: si manejas Excel avanzado y SAP, no hace falta que también pongas Odoo.</p>
                     <ul class="req-list" id="reqList"></ul>
                 </div>
 
@@ -229,7 +229,7 @@
 
                 <div class="share-block no-print" id="shareBlock" hidden>
                     <div>
-                        <h3 class="section-title">Compartí tu resultado</h3>
+                        <h3 class="section-title">Comparte tu resultado</h3>
                         <p class="muted small">Solo se comparte el puntaje y el puesto. Nada de tu CV.</p>
                     </div>
                     <div class="share-actions">
@@ -239,13 +239,13 @@
                         </button>
                         <button type="button" class="btn btn-ghost" id="btnShareImage">Descargar imagen</button>
                     </div>
-                    <p class="muted small share-hint" id="shareHint" hidden>Copiamos el texto: pegalo en tu publicación de LinkedIn y, si querés, sumá la imagen.</p>
+                    <p class="muted small share-hint" id="shareHint" hidden>Copiamos el texto: pégalo en tu publicación de LinkedIn y, si quieres, agrega la imagen.</p>
                 </div>
 
                 <div class="email-block no-print" id="emailBlock" hidden>
                     <div>
-                        <h3 class="section-title">Recibí el informe por email</h3>
-                        <p class="muted small">Te enviamos el informe desde <strong>info@gbautomations.com</strong> con la plantilla de la casa. Usamos tu dirección solo para este envío: no la guardamos ni la usamos para marketing.</p>
+                        <h3 class="section-title">Recibe el informe por email</h3>
+                        <p class="muted small">Te enviamos el informe desde <strong>info@gbautomations.com</strong>. Usamos tu dirección solo para este envío: no la guardamos ni la usamos para marketing.</p>
                     </div>
                     <form class="email-form" id="emailForm" novalidate>
                         <label class="sr-only" for="userEmail">Tu email</label>
@@ -280,7 +280,7 @@
                 <div class="how-item">
                     <span class="how-num">3</span>
                     <h3>Te da tu puntuación y el plan</h3>
-                    <p>Ves tu puntaje de 0 a 100, qué requisitos cumplís, si la estructura es legible para un ATS, qué te falta y qué mejorar. Podés descargarlo en PDF o recibirlo por email.</p>
+                    <p>Ves tu puntaje de 0 a 100, qué requisitos cumples, si la estructura es legible para un ATS, qué te falta y qué mejorar. Puedes descargarlo en PDF o recibirlo por email.</p>
                 </div>
             </div>
         </section>
@@ -298,7 +298,7 @@
                 </div>
                 <div class="privacy-card">
                     <h3><span aria-hidden="true">✉️</span> El email es opcional</h3>
-                    <p>Si pedís el informe por correo, a nuestro servidor viaja <strong>solo el resultado</strong> (puesto, puntuación y recomendaciones). Nunca el CV ni tu texto. Tu dirección se usa para ese envío y no se almacena.</p>
+                    <p>Si pides el informe por correo, a nuestro servidor viaja <strong>solo el resultado</strong> (puesto, puntuación y recomendaciones). Nunca el CV ni tu texto. Tu dirección se usa para ese envío y no se almacena.</p>
                 </div>
             </div>
 

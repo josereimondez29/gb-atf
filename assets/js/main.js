@@ -15,6 +15,7 @@ const $ = (id) => document.getElementById(id);
 let selectedFile = null;
 let lastAnalysis = null;
 let lastText = '';        // solo en memoria, para comparar contra otros puestos
+let dzDefault = '';       // texto inicial de la zona de carga, tal como está en el HTML
 let isSample = false;
 
 /** Nombre visible de cada puesto, tomado del selector. */
@@ -45,6 +46,7 @@ function initApp() {
 
     const fileInput = $('cvFile');
     const dropzone = $('dropzone');
+    dzDefault = $('fileNameDisplay').innerHTML;
 
     fileInput.addEventListener('change', (e) => setFile(e.target.files[0]));
 
@@ -79,7 +81,7 @@ function setFile(file) {
     const dropzone = $('dropzone');
 
     if (!selectedFile) {
-        display.innerHTML = '<strong>Arrastrá tu CV acá</strong> o hacé clic para elegirlo';
+        display.innerHTML = dzDefault;
         dropzone.classList.remove('has-file');
         return;
     }
@@ -98,12 +100,12 @@ async function analyzeCV() {
     const positionName = positionKey ? positionSelect.options[positionSelect.selectedIndex].text : '';
 
     if (!positionKey) {
-        showError('Elegí el puesto al que apuntás para analizar tu CV.');
+        showError('Elige el puesto al que aspiras para analizar tu CV.');
         positionSelect.focus();
         return;
     }
     if (!selectedFile) {
-        showError('Elegí tu CV en PDF o Word para analizarlo.');
+        showError('Elige tu CV en PDF o Word para analizarlo.');
         return;
     }
 
@@ -111,7 +113,7 @@ async function analyzeCV() {
     try {
         const text = await readFile(selectedFile);
         if (text.trim().length < 50) {
-            throw new Error('No pudimos leer texto en el archivo. Si es un PDF escaneado (una imagen), exportalo de nuevo desde Word o Google Docs.');
+            throw new Error('No pudimos leer texto en el archivo. Si es un PDF escaneado (una imagen), expórtalo de nuevo desde Word o Google Docs.');
         }
         isSample = false;
         lastText = text;
@@ -141,7 +143,7 @@ function readFile(file) {
     const name = file.name.toLowerCase();
     if (file.type === 'application/pdf' || name.endsWith('.pdf')) return readPDF(file);
     if (file.type === DOCX_TYPE || name.endsWith('.docx')) return readDOCX(file);
-    return Promise.reject(new Error('Formato no soportado. Subí un archivo PDF o DOCX.'));
+    return Promise.reject(new Error('Formato no soportado. Sube un archivo PDF o DOCX.'));
 }
 
 // 4. PROCESAMIENTO
@@ -191,7 +193,7 @@ function switchPosition(positionKey) {
 function readPDF(file) {
     return new Promise((resolve, reject) => {
         if (typeof pdfjsLib === 'undefined') {
-            reject(new Error('No se pudo cargar el lector de PDF. Revisá tu conexión y recargá la página.'));
+            reject(new Error('No se pudo cargar el lector de PDF. Revisa tu conexión y recarga la página.'));
             return;
         }
         const reader = new FileReader();
@@ -222,7 +224,7 @@ function readPDF(file) {
 function readDOCX(file) {
     return new Promise((resolve, reject) => {
         if (typeof mammoth === 'undefined') {
-            reject(new Error('No se pudo cargar el lector de Word. Revisá tu conexión y recargá la página.'));
+            reject(new Error('No se pudo cargar el lector de Word. Revisa tu conexión y recarga la página.'));
             return;
         }
         const reader = new FileReader();
@@ -257,7 +259,7 @@ function hideError() {
 function summaryFor(score) {
     if (score >= 75) return 'Tu CV tiene buenas chances de pasar el primer filtro para este puesto.';
     if (score >= 50) return 'Vas bien, pero falta algún requisito importante o mejorar la estructura.';
-    return 'Es probable que un ATS lo descarte. Mirá abajo qué sumar.';
+    return 'Es probable que un ATS lo descarte. Mira abajo qué puedes agregar.';
 }
 
 function displayResults(res) {
@@ -295,7 +297,7 @@ function displayResults(res) {
             <span class="level level-${r.weight}">${escapeHtml(r.level)}</span>
             <span class="req-detail">${r.met
                 ? `Encontrado: <strong>${r.matched.slice(0, 4).map(escapeHtml).join(', ')}</strong>`
-                : `Podés sumar cualquiera de: ${r.suggestions.map(escapeHtml).join(', ')}`}</span>
+                : `Puedes agregar cualquiera de: ${r.suggestions.map(escapeHtml).join(', ')}`}</span>
         </li>`).join('');
 
     $('formatList').innerHTML = res.format.checks.map(c => {
@@ -384,7 +386,7 @@ async function downloadShareImage() {
     const blob = await canvasToBlob(await drawShareCard(finalScore, positionName));
     const filename = `cv-analyzer-${positionKey.toLowerCase()}-${finalScore}.png`;
     const file = new File([blob], filename, { type: 'image/png' });
-    // En el celular, abrimos el menú de compartir del sistema; en la compu, se descarga.
+    // En el celular, abrimos el menú de compartir del sistema; en la computadora, se descarga.
     if (navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
         try {
             await navigator.share({ files: [file], text: buildShareText(finalScore, positionName) });
@@ -400,7 +402,7 @@ function downloadPdf() {
     if (!lastAnalysis) return;
     const original = document.title;
     // El título del documento es el nombre que sugiere el navegador para el PDF.
-    document.title = `Informe CV Analyzer - ${lastAnalysis.positionName}`;
+    document.title = `Informe GB ATF - ${lastAnalysis.positionName}`;
     track('informe_descargado', { puesto_id: lastAnalysis.positionKey, ejemplo: isSample });
     window.print();
     setTimeout(() => { document.title = original; }, 500);
@@ -427,7 +429,7 @@ async function handleEmailSubmit(e) {
 
     const email = $('userEmail').value.trim();
     if (!isValidEmail(email)) {
-        setEmailStatus('Revisá el email: parece que no es válido.', 'err');
+        setEmailStatus('Revisa el email: parece que no es válido.', 'err');
         return;
     }
 
@@ -438,12 +440,12 @@ async function handleEmailSubmit(e) {
     try {
         await sendReport(email, lastAnalysis, $('website').value);
         track('informe_enviado', { puesto: lastAnalysis.positionName, puesto_id: lastAnalysis.positionKey, rango_puntaje: scoreRange(lastAnalysis.finalScore) });
-        setEmailStatus(`Listo, te enviamos el informe a ${email}. Si no lo ves en unos minutos, revisá spam.`, 'ok');
+        setEmailStatus(`Listo, te enviamos el informe a ${email}. Si no lo ves en unos minutos, revisa la carpeta de spam.`, 'ok');
         btn.textContent = 'Enviado ✓';
     } catch (error) {
         console.error('Error al enviar el email:', error);
         track('error_informe');
-        setEmailStatus('No pudimos enviar el informe. Probá de nuevo en un rato.', 'err');
+        setEmailStatus('No pudimos enviar el informe. Inténtalo de nuevo en unos minutos.', 'err');
         btn.disabled = false;
         btn.textContent = 'Enviar informe';
     }

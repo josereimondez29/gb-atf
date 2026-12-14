@@ -87,7 +87,7 @@ def informe():
     if d.get("website"):                       # honeypot: un bot rellenó el campo oculto
         return jsonify({"ok": True}), 200
     if not permitido(ip):
-        return jsonify({"error": "Demasiados envíos. Probá más tarde."}), 429
+        return jsonify({"error": "Demasiados envíos. Inténtalo de nuevo más tarde."}), 429
 
     email = (d.get("email") or "").strip()
     if not RE_EMAIL.match(email) or len(email) > 254:
