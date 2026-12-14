@@ -43,7 +43,7 @@ test('C# cumple el lenguaje de backend sin confundirse con la letra C', () => {
 
 test('un CV full-stack completo puntúa alto y uno vacío puntúa bajo', () => {
     const completo = `
-        Lucas Pérez · lucas@mail.com · github.com/lucas
+        Ana Torres · ana@ejemplo.com · linkedin.com/in/ana-torres
         Experiencia
         2023 - 2025 Full Stack Developer. React, TypeScript, Node.js, NestJS, PostgreSQL, APIs REST,
         JWT, Jest, Git, GitHub Actions, Docker, AWS, Scrum, HTML y CSS. Trabajo en equipo y comunicación.

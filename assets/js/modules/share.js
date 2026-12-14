@@ -2,7 +2,7 @@
  * share.js
  * Compartir el resultado: solo el puntaje y el puesto, nunca datos del CV.
  */
-export const SITE_URL = 'https://lucasealonso97.github.io/Cv-Analyzer/';
+export const SITE_URL = 'https://atf.gbautomations.com/';
 
 export const buildShareText = (score, positionName) =>
     `Pasé mi CV por CV Analyzer y tiene ${score}% de compatibilidad ATS para ${positionName}. ` +
@@ -97,7 +97,7 @@ export async function drawShareCard(score, positionName) {
     ctx.fillText('¿Tu CV pasa el filtro ATS? Probalo gratis:', x, 455);
     ctx.fillStyle = '#111827';
     ctx.font = '700 26px "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillText('lucasealonso97.github.io/Cv-Analyzer', x, 495);
+    ctx.fillText('atf.gbautomations.com', x, 495);
 
     return canvas;
 }
