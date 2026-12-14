@@ -1,13 +1,13 @@
-import { analyze, buildTips, rankPositions } from './modules/analyzer.js';
-import { SAMPLE_CV } from './modules/sample.js';
-import { buildShareText, linkedinShareUrl, drawShareCard, canvasToBlob, downloadBlob } from './modules/share.js';
-import { canSendEmail, sendReport } from './modules/email.js';
-import { holdBuffer, holdText, purgeFile, purgeText } from './modules/purge.js';
-import { track, scoreRange } from './modules/tracking.js';
+import { analyze, buildTips, rankPositions } from './modules/analyzer.js?v=20261214c';
+import { SAMPLE_CV } from './modules/sample.js?v=20261214c';
+import { buildShareText, linkedinShareUrl, drawShareCard, canvasToBlob, downloadBlob } from './modules/share.js?v=20261214c';
+import { canSendEmail, sendReport } from './modules/email.js?v=20261214c';
+import { holdBuffer, holdText, purgeFile, purgeText } from './modules/purge.js?v=20261214c';
+import { track, scoreRange } from './modules/tracking.js?v=20261214c';
 import { getScoreColor, escapeHtml, isValidEmail } from './utils.js';
 
 // 1. CONFIGURACIÓN
-const PDF_WORKER = 'assets/vendor/pdf.worker.min.js';
+const PDF_WORKER = 'assets/vendor/pdf.worker.min.js?v=20261214c';
 const DOCX_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
 const $ = (id) => document.getElementById(id);

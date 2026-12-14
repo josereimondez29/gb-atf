@@ -151,6 +151,15 @@ export function buildTips(res) {
         });
     }
 
+    // El bloque «Qué mejorar» nunca puede quedar vacío: sin tarjetas parece que falta la sección.
+    if (!tips.length) {
+        tips.push({
+            type: 'ok',
+            title: 'Buen punto de partida',
+            text: 'Tu CV cubre los requisitos del puesto y la estructura es legible para un ATS. Ajusta las palabras clave a cada oferta de empleo antes de postularte.'
+        });
+    }
+
     return tips.slice(0, 6);
 }
 

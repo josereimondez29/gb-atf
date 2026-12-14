@@ -1,10 +1,27 @@
 // Ejecutar con: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { analyze, createMatcher, evaluateRequirements } from '../assets/js/modules/analyzer.js';
+import { analyze, buildTips, createMatcher, evaluateRequirements } from '../assets/js/modules/analyzer.js';
+import { ROLE_REQUIREMENTS } from '../assets/js/modules/dictionary.js';
 import { normalizeText } from '../assets/js/utils.js';
 
 const req = (result, name) => result.requirements.find(r => r.name === name);
+
+test('el bloque «Qué mejorar» nunca queda vacío, en ningún puesto', () => {
+    const cvs = [
+        '',
+        'Ana. ana@mail.com',
+        'CV completo con IA: revisé código con ChatGPT y Copilot, generé pruebas, documenté. Trabajo en equipo y comunicación. Experiencia 2019-2024. Educación. Habilidades: Excel, SAP, CRM, negociación, liderazgo.',
+        'Trabajo en equipo, comunicación, liderazgo, empatía, proactividad, adaptabilidad. Experiencia laboral 2018-2024. Educación. Habilidades. IA con Copilot. ana@mail.com linkedin.com/in/ana'
+    ];
+    for (const cv of cvs) {
+        for (const key of Object.keys(ROLE_REQUIREMENTS)) {
+            const tips = buildTips(analyze(cv, key));
+            assert.ok(tips.length > 0, `${key} sin consejos para el CV: ${cv.slice(0, 40)}`);
+        }
+    }
+});
+
 
 test('normalizeText quita acentos y símbolos, y protege C#, C++ y .NET', () => {
     assert.equal(normalizeText('Programación en Node.js'), 'programacion en nodejs');
