@@ -130,7 +130,7 @@ export function buildTips(res) {
     if (!res.mentionsAI) {
         tips.push({
             type: 'info',
-            title: 'Mostrá cómo usás IA',
+            title: 'Muestra cómo usas IA',
             text: 'Cada vez más ofertas de empleo la piden. Cuenta qué herramientas usas y para qué: revisar código, generar pruebas, documentar.'
         });
     }
@@ -138,7 +138,7 @@ export function buildTips(res) {
     if (res.softSkills.length < 2) {
         tips.push({
             type: 'info',
-            title: 'Contá cómo trabajás con otros',
+            title: 'Cuenta cómo trabajas con otros',
             text: 'Casi no aparecen habilidades blandas escritas. Agrega ejemplos concretos: "trabajo en equipo con diseño y QA", "comunicación con el cliente".'
         });
     }
