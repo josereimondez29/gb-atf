@@ -1,0 +1,11 @@
+{
+  "name": "gb-atf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Analizador de CV para filtros ATS de GB Automations",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  }
+}
